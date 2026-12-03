@@ -226,6 +226,9 @@ app hold the suspend back for up to `InhibitDelayMaxSec` (30 s on Ubuntu).
   the first match, a Chinese `gb2312` font with no Latin letters. `imagemagick.resources`
   (merged by `sessionetc`) points those programs at the Latin-1 variant, which keeps
   the CDE look. Note that `xrdb` runs `cpp`: no apostrophes in its comments either.
+- dtwm manages notification bubbles like ordinary windows and ignores "always on top":
+  a bubble shown right after a panel click ends up behind the window that gets the focus
+  back. `presentation-toggle.sh` waits a second, then keeps raising its bubble.
 - `xss-lock` can't run under CDE ("Failed to set screensaver attributes"): `dtsession`
   already uses the MIT-SCREEN-SAVER extension, which accepts a single client. Hence
   `lock-on-sleep.py`.

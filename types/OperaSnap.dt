@@ -1,0 +1,9 @@
+ACTION OperaSnap
+{
+     LABEL         Opera
+     TYPE          COMMAND
+     EXEC_STRING   /snap/bin/opera
+     ICON          Opera
+     WINDOW_TYPE   NO_STDIO
+     DESCRIPTION   Opera Web Browser
+}

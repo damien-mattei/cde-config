@@ -247,4 +247,4 @@ English.
 
 Most of the added icons (`icons/*.pm`) are converted from the
 [Papirus](https://github.com/PapirusDevelopmentTeam/papirus-icon-theme) icon theme
-(GPL-3.0). Built with the help of Claude (Anthropic).
+(GPL-3.0).

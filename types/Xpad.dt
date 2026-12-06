@@ -1,0 +1,18 @@
+ACTION XpadNew
+{
+     LABEL         New Note
+     TYPE          COMMAND
+     EXEC_STRING   /usr/bin/xpad -n
+     ICON          Xpad
+     WINDOW_TYPE   NO_STDIO
+     DESCRIPTION   Creates a new sticky note (xpad)
+}
+ACTION XpadToggle
+{
+     LABEL         Show/Hide Notes
+     TYPE          COMMAND
+     EXEC_STRING   /usr/bin/xpad -t
+     ICON          Xpad
+     WINDOW_TYPE   NO_STDIO
+     DESCRIPTION   Shows or hides all sticky notes (xpad)
+}

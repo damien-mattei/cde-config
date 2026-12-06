@@ -2,7 +2,7 @@ CONTROL	XpadToggle
 {
    TYPE	icon
    CONTAINER_TYPE	SUBPANEL
-   CONTAINER_NAME	PersAppsSubpanel
+   CONTAINER_NAME	Clock
    POSITION_HINTS	last
    ICON	Xpad
    LABEL	Show/Hide Notes

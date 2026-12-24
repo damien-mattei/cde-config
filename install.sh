@@ -128,6 +128,8 @@ action_ok() {
         PresentationMode) has xfconf-query && has xfce4-power-manager; return ;;
         XClock)           has xclock; return ;;
         Health)           has xfce4-terminal; return ;;
+        # fond special personnel (non fourni dans le depot)
+        BackdropToggle)   [ -f "$HOME/.dt/backdrops/TuxPaintMaison.pm" ]; return ;;
     esac
     case $prog in
         # pas "flatpak info" : il cree des dossiers dans le home au passage
@@ -231,6 +233,8 @@ build() {   # $1 = nom, le reste = options de gcc
 if has gcc || [ "$DRY" = 1 ]; then
     build setbg -lX11
     build closewin -lX11
+    build backdrops -I/usr/dt/include -L/usr/dt/lib -Wl,-rpath,/usr/dt/lib \
+        -lDtSvc -ltt -lDtXinerama -lXm -lXt -lX11
     build occupyall -I/usr/dt/include -L/usr/dt/lib -Wl,-rpath,/usr/dt/lib \
         -lDtSvc -ltt -lDtXinerama -lXm -lXt -lX11
 else

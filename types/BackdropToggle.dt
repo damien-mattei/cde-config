@@ -1,0 +1,9 @@
+ACTION BackdropToggle
+{
+     LABEL         Backdrop Toggle
+     TYPE          COMMAND
+     EXEC_STRING   /home/mattei/.dt/backdrop-toggle.sh
+     ICON          Backdrop
+     WINDOW_TYPE   NO_STDIO
+     DESCRIPTION   Switches all workspaces between the Tux Paint backdrop and the usual backdrops
+}

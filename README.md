@@ -84,6 +84,19 @@ screenshot, qps, Psensor, gkrellm…
 - `xeyes-panel.sh`, `wmmemload-panel.sh`, `tray-panel.sh`, `xclock-toggle.sh`,
   `presentation-toggle.sh`, `dropbox-*.sh`.
 
+## Switching all backdrops at once
+
+**Backdrop Toggle** (Desktop Style subpanel, `backdrop-toggle.sh`) switches every
+workspace between a special backdrop (`~/.dt/backdrops/TuxPaintMaison.pm`, a personal
+drawing kept out of the repository; change it with `BACKDROP_ALT`) and the usual
+backdrop of each workspace, which is saved in `~/.local/state/cde-backdrops-before.txt`.
+It needs no workspace manager restart: `src/backdrops.c` sends dtwm the same
+`f.goto_workspace` / `f.change_backdrop` requests as the Style Manager, through the
+`_DT_WM_REQUEST` property of its window, visiting each workspace in turn (about 0.3 s).
+A backdrop is tiled, so make the special image exactly as large as the screen
+(`convert in.png -resize 1920x1080^ -gravity center -extent 1920x1080 out.xpm`, then
+rename it `.pm`). The installer only adds the button if that file exists.
+
 ## Should I reboot?
 
 **System Health** (Desktop Style subpanel) runs `health.sh` in a terminal. It answers

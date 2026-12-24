@@ -23,3 +23,5 @@ backdrops/Solaris.pm
 bin/
 # Raccourcis personnels vers des documents (deposes dans un tiroir)
 types/fp_dynamic/newman_s1.fp
+# Fond d ecran personnel (dessin Tux Paint)
+backdrops/TuxPaintMaison.pm

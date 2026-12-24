@@ -1,0 +1,9 @@
+ACTION Tuxpaint
+{
+     LABEL         Tux Paint
+     TYPE          COMMAND
+     EXEC_STRING   /usr/bin/tuxpaint
+     ICON          Tuxpaint
+     WINDOW_TYPE   NO_STDIO
+     DESCRIPTION   Tux Paint drawing program
+}

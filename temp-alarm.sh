@@ -8,12 +8,14 @@
 #
 # Usage : temp-alarm.sh          surveille (lance par sessions/sessionetc)
 #         temp-alarm.sh --test   joue une fois le bip et la notification
-# Seuils : TEMP_ALARM_MAX=100 TEMP_ALARM_RESET=95 TEMP_ALARM_REPEAT=30 TEMP_ALARM_READS=3
+# Reglages : TEMP_ALARM_MAX=100 TEMP_ALARM_RESET=95 TEMP_ALARM_REPEAT=30 TEMP_ALARM_READS=3
+#            TEMP_ALARM_BEEP=3 (duree du bip, en secondes)
 . "$HOME/.dt/lang.sh"
 MAX=${TEMP_ALARM_MAX:-100}
 RESET=${TEMP_ALARM_RESET:-95}
 REPEAT=${TEMP_ALARM_REPEAT:-30}
 READS=${TEMP_ALARM_READS:-3}
+BEEP=${TEMP_ALARM_BEEP:-3}
 
 # Capteur du processeur : la puce coretemp (Intel), sinon k10temp (AMD)
 for h in /sys/class/hwmon/hwmon*; do
@@ -22,8 +24,8 @@ done
 idfile="${XDG_RUNTIME_DIR:-/tmp}/temp-alarm.id"
 
 alarm() {   # $1 = temperature
-    # Bip strident (comme l alarme batterie) : 2000 Hz, 0,5 s
-    timeout -k 0.75s 0.5s speaker-test --frequency 2000 --test sine >/dev/null 2>&1
+    # Bip strident (comme l alarme batterie) : 2000 Hz, pendant $BEEP secondes
+    timeout -k 0.75s "${BEEP}s" speaker-test --frequency 2000 --test sine >/dev/null 2>&1
     id=$(cat "$idfile" 2>/dev/null)
     notify-send -p ${id:+-r "$id"} -u critical -i dialog-warning \
         "$(msg "Processeur trop chaud : $1 °C" "CPU too hot: $1 °C")" \

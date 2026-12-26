@@ -53,7 +53,7 @@ step "Packages"
 missing=()
 need() { missing+=("$1"); }
 for pair in \
-    wmclock:wmclock wmcpuload:wmcpuload wmmemload:wmmemload wmbattery:wmbattery \
+    wmclock:wmclock wmcpuload:wmcpuload wmmemload:wmmemload wmbattery:wmbattery wmtemp:wmtemp \
     xeyes:x11-apps xclock:x11-apps stalonetray:stalonetray nm-applet:network-manager-gnome \
     blueman-applet:blueman xfce4-clipman:xfce4-clipman \
     xfce4-power-manager:xfce4-power-manager xfconf-query:xfconf \

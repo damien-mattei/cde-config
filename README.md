@@ -26,7 +26,8 @@ Tested on Ubuntu 24.04 only.
 
 **Front Panel** (`types/*.fp`)
 - Dockapps embedded in the panel (`TYPE client` controls): `wmclock` (a click opens
-  Google Calendar), `wmcpuload`, `wmmemload`, `wmbattery`, and `xeyes`.
+  Google Calendar), `wmcpuload`, `wmmemload`, `wmtemp` (CPU and system temperatures, from lm-sensors),
+  `wmbattery`, and `xeyes`.
 - Buttons for Firefox, the HP-15C simulator, Emacs, Gmail (in Firefox) and an HP
   printer; the Home Folder button opens Nautilus; the CDE trash at the far right.
 
@@ -68,7 +69,7 @@ screenshot, qps, Psensor, gkrellm…
 - `sessions/sessionetc`: run by CDE at login; starts the dockapps, the tray,
   `nm-applet`, `blueman-applet`, `xfce4-clipman` and Dropbox.
 - `panel-applets-watch.sh`: after "Restart Workspace Manager" or after the number of
-  workspaces changes, maps `wmclock`, `wmbattery`, `wmcpuload` and `wmmemload` again
+  workspaces changes, maps `wmclock`, `wmbattery`, `wmtemp`, `wmcpuload` and `wmmemload` again
   and relaunches `xeyes` (also after resuming from suspend). dtwm rebuilds the Front
   Panel and leaves these dockapps running but unmapped, i.e. empty squares in the
   panel; the script puts them back within about 10 s. It also keeps the system tray in
@@ -139,7 +140,7 @@ Tested on Ubuntu 24.04 only. Some choices remain personal: the calendar and mail
 buttons open Google Calendar and Gmail, and dropping a file on the printer prints to
 my HP queue (`types/PrintHP.dt`).
 
-Packages (Ubuntu): `wmclock wmcpuload wmmemload wmbattery x11-apps stalonetray
+Packages (Ubuntu): `wmclock wmcpuload wmmemload wmbattery wmtemp lm-sensors x11-apps stalonetray
 network-manager-gnome blueman xfce4-clipman xfce4-power-manager xfconf
 xfce4-screenshooter xfce4-appfinder xfce4-terminal pavucontrol pulseaudio-utils
 pipewire-bin alsa-utils nautilus xdotool x11-utils x11-xserver-utils libnotify-bin

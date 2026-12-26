@@ -93,7 +93,7 @@ while xprop -root _NET_SUPPORTED >/dev/null 2>&1 || xdpyinfo >/dev/null 2>&1; do
     done
     # Apres un changement du nombre de bureaux (ou du panneau), dtwm retire parfois
     # le calendrier et la batterie du panneau : les remettre (comme ci-dessus).
-    for c in wmclock wmbattery; do
+    for c in wmclock wmbattery wmtemp; do
         for w in $(xdotool search --classname "^$c\$" 2>/dev/null); do
             xwininfo -id "$w" 2>/dev/null | grep -q 'IsUnMapped' && xdotool windowmap "$w"
         done
@@ -109,7 +109,7 @@ while xprop -root _NET_SUPPORTED >/dev/null 2>&1 || xdpyinfo >/dev/null 2>&1; do
     # Les applets du panneau sont lances par sessionetc. Sans WM_COMMAND, CDE ne
     # les enregistre pas dans la session et ne les relance pas en double (une
     # copie de wmmemload restait alors avec son cadre sur le bureau).
-    for c in wmclock wmcpuload wmmemload wmbattery xeyes stalonetray; do
+    for c in wmclock wmcpuload wmmemload wmbattery wmtemp xeyes stalonetray; do
         for w in $(xdotool search --classname "^$c\$" 2>/dev/null); do
             xprop -id "$w" WM_COMMAND 2>/dev/null | grep -q '{' &&
                 xprop -id "$w" -remove WM_COMMAND

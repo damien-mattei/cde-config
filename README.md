@@ -26,7 +26,7 @@ Tested on Ubuntu 24.04 only.
 
 **Front Panel** (`types/*.fp`)
 - Dockapps embedded in the panel (`TYPE client` controls): `wmclock` (a click opens
-  Google Calendar), `wmcpuload`, `wmmemload`, `wmtemp` (CPU and system temperatures, from lm-sensors),
+  Google Calendar), `wmcpuload`, `wmmemload`, `wmtemp` (CPU and system temperatures, from lm-sensors; grey, backlight turns red from 98 °C),
   `wmbattery`, and `xeyes`.
 - Buttons for Firefox, the HP-15C simulator, Emacs, Gmail (in Firefox) and an HP
   printer; the Home Folder button opens Nautilus; the CDE trash at the far right.

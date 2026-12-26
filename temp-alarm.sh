@@ -9,13 +9,13 @@
 # Usage : temp-alarm.sh          surveille (lance par sessions/sessionetc)
 #         temp-alarm.sh --test   joue une fois le bip et la notification
 # Reglages : TEMP_ALARM_MAX=100 TEMP_ALARM_RESET=95 TEMP_ALARM_REPEAT=30 TEMP_ALARM_READS=3
-#            TEMP_ALARM_BEEP=3 (duree du bip, en secondes)
+#            TEMP_ALARM_BEEP=5 (duree du bip, en secondes)
 . "$HOME/.dt/lang.sh"
 MAX=${TEMP_ALARM_MAX:-100}
 RESET=${TEMP_ALARM_RESET:-95}
 REPEAT=${TEMP_ALARM_REPEAT:-30}
 READS=${TEMP_ALARM_READS:-3}
-BEEP=${TEMP_ALARM_BEEP:-3}
+BEEP=${TEMP_ALARM_BEEP:-5}
 
 # Capteur du processeur : la puce coretemp (Intel), sinon k10temp (AMD)
 for h in /sys/class/hwmon/hwmon*; do

@@ -10,7 +10,7 @@ pgrep -u "$(id -u)" -x wmmemload >/dev/null || "$HOME/.dt/wmmemload-panel.sh" &
 pgrep -u "$(id -u)" -x wmbattery >/dev/null || wmbattery -l 30 -c 10 &
 # Temperatures (processeur et systeme) : wmtemp lit lm-sensors (config d Ubuntu : sensors3.conf).
 # Alarme : gris en dessous de 98 degres, fond rouge (-lc) a partir de 98 (-ac, -as).
-pgrep -u "$(id -u)" -x wmtemp >/dev/null || wmtemp -c /etc/sensors3.conf -i 2 -lc rgb:FF/20/20 -ac 98 -as 98 &
+pgrep -u "$(id -u)" -x wmtemp >/dev/null || "$HOME/.dt/wmtemp-panel.sh" &
 # Bip + notification si le processeur reste a 100 degres (sa limite) plus de 6 s
 pgrep -u "$(id -u)" -f "[t]emp-alarm.sh" >/dev/null || "$HOME/.dt/temp-alarm.sh" &
 # Alarme batterie : son chaque minute sous 30 % sur batterie, bip strident sous 10 %

@@ -71,7 +71,8 @@ screenshot, qps, Psensor, gkrellm…
   `nm-applet`, `blueman-applet`, `xfce4-clipman` and Dropbox.
 - `panel-applets-watch.sh`: after "Restart Workspace Manager" or after the number of
   workspaces changes, maps `wmclock`, `wmbattery`, `wmtemp`, `wmcpuload` and `wmmemload` again
-  and relaunches `xeyes` (also after resuming from suspend). dtwm rebuilds the Front
+  and relaunches `xeyes` and `wmtemp` (also after resuming from suspend: `wmtemp` freezes on its
+  last readings). dtwm rebuilds the Front
   Panel and leaves these dockapps running but unmapped, i.e. empty squares in the
   panel; the script puts them back within about 10 s. It also keeps the system tray in
   its corner and on every workspace, including ones added later (`occupyall` alone only

@@ -13,6 +13,14 @@ xeyes_relaunch() {
     "$HOME/.dt/xeyes-panel.sh"
 }
 
+# wmtemp ne reprend pas ses mesures apres une veille (il garde les dernieres valeurs) :
+# on le relance, comme xeyes (seulement s il tournait deja).
+wmtemp_relaunch() {
+    pkill -u "$(id -u)" -x wmtemp || return
+    sleep 1
+    "$HOME/.dt/wmtemp-panel.sh" &
+}
+
 # Un redemarrage de dtwm donne deux changements de parent : dtwm relache la
 # fenetre, puis la reprend une fois relance. Apres le second, on relance xeyes.
 xeyes_watch() {
@@ -74,6 +82,7 @@ while xprop -root _NET_SUPPORTED >/dev/null 2>&1 || xdpyinfo >/dev/null 2>&1; do
     if [ $((now - last)) -gt 30 ]; then
         sleep 20   # laisse l'affichage se retablir (a 7 s, xeyes restait noir)
         xeyes_relaunch
+        wmtemp_relaunch
     fi
     last=$now
     # Une mesure par jour pour l historique de health.sh (detection des fuites)

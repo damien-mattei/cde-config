@@ -13,7 +13,7 @@ pgrep -u "$(id -u)" -x wmbattery >/dev/null || wmbattery -l 30 -c 10 &
 pgrep -u "$(id -u)" -x wmtemp >/dev/null || "$HOME/.dt/wmtemp-panel.sh" &
 # Bip + notification si le processeur reste a 100 degres (sa limite) plus de 6 s
 pgrep -u "$(id -u)" -f "[t]emp-alarm.sh" >/dev/null || "$HOME/.dt/temp-alarm.sh" &
-# Alarme batterie : son chaque minute sous 30 % sur batterie, bip strident sous 10 %
+# Alarme batterie : pourcentage, temps restant et tension, surveilles toutes les 15 s
 pgrep -u "$(id -u)" -f "[b]attery-alarm.sh" >/dev/null || "$HOME/.dt/battery-alarm.sh" &
 
 # Reaffiche wmcpuload et wmmemload apres un redemarrage du workspace manager.

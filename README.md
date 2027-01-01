@@ -80,10 +80,16 @@ screenshot, qps, Psensor, gkrellm…
 - `lock-on-sleep.py`: locks the screen with CDE (`lock-cde.sh`, i.e. `dtaction
   LockDisplay`) before every suspend, holding a logind delay inhibitor like
   `xfce4-screensaver` does. CDE predates suspend and doesn't lock by itself then.
-- `battery-alarm.sh`: below 30 % on battery, a sound and a notification every
-  minute (below 10 %: a shrill beep and an urgent notification) until the charger is plugged in (`wmbattery -a` writes
-  to `/dev/audio`, which no longer exists); `wmbattery -l 30 -c 10` turns its icon yellow/red at the same
-  levels.
+- `battery-alarm.sh`: watches the battery every 15 s on three criteria, the first one hit
+  wins: the percentage, the estimated time left (remaining charge / smoothed current)
+  and the voltage. *Warning* (below 30 %, 20 min or 13.4 V): the Ubuntu battery sound three
+  times and a notification, every minute. *Critical* (below 10 %, 8 min or 12.8 V): a shrill
+  beep and an urgent notification. It stops when the charger is plugged in. It exists
+  because a worn battery can make the gauge jump (70 % to 8 % in one step), which a
+  once-a-minute percentage check misses. The voltage thresholds are estimates: adjust them
+  from the log `~/.local/state/battery-alarm.csv`. `--status` prints the readings without any
+  sound. (`wmbattery -a` writes to `/dev/audio`, which no longer exists;
+  `wmbattery -l 30 -c 10` turns its icon yellow/red at the same percentages.)
 - `xeyes-panel.sh`, `wmmemload-panel.sh`, `tray-panel.sh`, `xclock-toggle.sh`,
   `presentation-toggle.sh`, `dropbox-*.sh`.
 
